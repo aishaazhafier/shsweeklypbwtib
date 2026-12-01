@@ -5,8 +5,12 @@
     <h3>Data Mahasiswa</h3>
 </div>
 
-<button type="button" class="btn-outline theme-success mb-2">Tambah</button>
-
+<a href="/tambahmahasiswa" type="button" class="btn-outline theme-success mb-2">Tambah</a>
+@if (session('success'))
+    <div class="alert theme-success" role="alert">
+      <p>{{session('success')}}</p>
+    </div>
+@endif
 <div class="border rounded overflow-hidden">
   <table class="table table-striped mb-0">
      <thead>
@@ -24,7 +28,7 @@
   <tbody>
     @foreach($datas as $data)
     <tr>
-      <th scope="row">1</th>
+      <th scope="row">{{ $data->id }}</th>
       <td>{{ $data->nama }}</td>
       <td>{{ $data->nim }}</td>
       <td>{{ $data->prodi }}</td>
