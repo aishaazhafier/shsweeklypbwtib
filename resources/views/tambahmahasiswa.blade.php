@@ -2,12 +2,14 @@
 
 @section('content')
 
-<div class="container mt-4 mb-5">
+<div class="container mt-4 mb-5 justify-content-center">
     <h3>Tambah Data Mahasiswa</h3>
 </div>
-<div class="card" style="max-width: 520px">
-    <div class="card-body">
-        <div class="row">
+
+<div class="row justify-content-center">
+    <div class="card" style="max-width: 520px">
+        <div class="card-body">
+            <div class="row">
                 <form method="POST" action="/insertmahasiswa" enctype="multipart/form-data">
                 @csrf
                     <div class="mb-3">

@@ -35,3 +35,9 @@ Route::get('/mahasiswa',[MahasiswaController::class, 'index'])->name('mahasiswa'
 Route::get('/tambahmahasiswa',[MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
 
 Route::post('/insertmahasiswa',[MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
+
+Route::get('/tampildata/{id}',[MahasiswaController::class, 'getMahasiswa'])->name('tampildata');
+
+Route::post('/editmahasiswa/{id}',[MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
+
+Route::get('/hapusdata/{id}',[MahasiswaController::class, 'hapusdata'])->name('hapusdata');
