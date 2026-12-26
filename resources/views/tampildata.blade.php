@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container mt-4 mb-5 justify-content-center">
+<div class="container text-center mt-4 mb-5">
     <h3>Edit Data Mahasiswa</h3>
 </div>
 
@@ -34,7 +34,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="foto" class="form-label">Foto</label>
-                        <input type="text" class="form-control" id="foto" name="foto" value="{{ $data->foto }}">
+                        <input type="file" accept="image/*" class="form-control" id="foto" name="foto">
                     </div>
                     <button type="submit" class="btn-solid theme-primary mt-4">Submit</button>
                     <a href="/mahasiswa" type="button" class="btn-solid theme-danger mt-4">Cancel</a>

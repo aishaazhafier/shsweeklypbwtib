@@ -3,15 +3,22 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use App\Models\Mahasiswa;
 
 class MahasiswaController extends Controller
 {
-    public static function index()
+    public function index(Request $request)
     {
-        $datas = Mahasiswa::all();
+        $search = $request->input('search');
+        $datas = Mahasiswa::when($search, function ($query, $search) {
+            return $query->where('nim', 'like', "%{$search}%")
+                ->orWhere('nama', 'like', "%{$search}%")
+                ->orWhere('nohp', 'like', "%{$search}%")
+                ->orWhere('prodi', 'like', "%{$search}%");
+        })->latest()->paginate(10)->withQueryString();
 
-        return view('datamahasiswa', compact('datas'));
+        return view('datamahasiswa', compact('datas', 'search'));
     }
 
     public function tambahmahasiswa()
@@ -21,7 +28,16 @@ class MahasiswaController extends Controller
 
     public function insertmahasiswa(Request $request)
     {
-        Mahasiswa::create($request->all());
+        $input = $request->except(['foto', '_token']);
+
+        if ($request->hasFile('foto')) {
+            $file = $request->file('foto');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('images'), $filename);
+            $input['foto'] = $filename;
+        }
+
+        Mahasiswa::create($input);
 
         return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Ditambahkan Euyy!!');
     }
@@ -36,7 +52,21 @@ class MahasiswaController extends Controller
     public function editmahasiswa(Request $request, $id)
     {
         $data = Mahasiswa::findOrFail($id);
-        $data->update($request->all());
+
+        $input = $request->except(['foto', '_token', '_method']);
+
+        if ($request->hasFile('foto')) {
+            if ($data->foto && File::exists(public_path('images/' . $data->foto))) {
+                File::delete(public_path('images/' . $data->foto));
+            }
+
+            $file = $request->file('foto');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('images'), $filename);
+            $input['foto'] = $filename;
+        }
+
+        $data->update($input);
 
         return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Diubah Euyy!!');
     }

@@ -34,11 +34,11 @@
                     </div>
                     <div class="mb-3">
                         <label for="foto" class="form-label">Foto</label>
-                        <input type="text" class="form-control" id="foto" name="foto">
+                        <input type="file" accept="image/*" class="form-control" id="foto" name="foto">
                     </div>
                     <button type="submit" class="btn-solid theme-primary mt-4">Submit</button>
                 </form>
         </div>
     </div>
-</div
+</div>
 @endsection

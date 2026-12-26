@@ -11,6 +11,17 @@
       <p>{{session('success')}}</p>
     </div>
 @endif
+
+<form action="{{ route('mahasiswa') }}" method="GET">
+  <div class="input-group mb-3">
+    <input type="text" class="form-control" placeholder="Cari Mahasiswa" name="search" value="{{ request('search') }}">
+    <button class="btn btn-outline-secondary" type="submit">Cari</button>
+    @if(request('search'))
+      <a href="{{ route('mahasiswa') }}" class="btn btn-outline-secondary">Reset</a>
+    @endif
+  </div>
+</form>
+
 <div class="border rounded overflow-hidden">
   <table class="table table-striped mb-0">
      <thead>
@@ -28,13 +39,19 @@
   <tbody>
     @foreach($datas as $data)
     <tr>
-      <th scope="row">{{ $data->id }}</th>
+      <th scope="row">{{ $datas->firstItem() + $loop->index }}</th>
       <td>{{ $data->nama }}</td>
       <td>{{ $data->nim }}</td>
       <td>{{ $data->prodi }}</td>
       <td>{{ $data->email }}</td>
       <td>{{ $data->nohp }}</td>
-      <td>{{ $data->foto }}</td>
+      <td>
+    @if($data->foto && file_exists(public_path('images/' . $data->foto)))
+        <img src="{{ asset('images/' . $data->foto) }}" width="150px" alt="Foto {{ $data->nama }}">
+    @else
+        <span class="text-muted">Foto tidak ditemukan</span>
+    @endif
+</td>
       <td>
         <a href="/tampildata/{{ $data->id }}" type="button" class="btn-outline theme-primary">Edit</a>
         <a href="/hapusdata/{{ $data->id }}" type="button" class="btn-outline theme-danger" onclick="return confirm('rilll mw di apuss?')">Hapus</a>
@@ -43,5 +60,6 @@
     @endforeach
   </tbody>
   </table>
+  {{ $datas->links() }}
 </div>
 @endsection
